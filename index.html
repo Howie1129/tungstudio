@@ -394,9 +394,18 @@
     // =========================================================================
     // 1. 雲端初始化與預設資料模型
     // =========================================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'tung-creative-studio-app';
+    const appId = 'tung-creative-studio-app';
     const LOCAL_STORAGE_KEY = 'tung_creative_studio_data_v2';
     const LOCAL_USER_KEY = 'tung_creative_studio_user_v2';
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDGg1R2ld8WsmOhDskXWpCgIQa_dWbZpiE",
+      authDomain: "tung-creative.firebaseapp.com",
+      projectId: "tung-creative",
+      storageBucket: "tung-creative.firebasestorage.app",
+      messagingSenderId: "213269266537",
+      appId: "1:213269266537:web:b973fed5fa3ddb1b0a22f8"
+    };
 
     let firebaseApp = null;
     let auth = null;
@@ -407,7 +416,9 @@
     let authMode = 'login';
 
     try {
-      const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+      const firebaseConfig = typeof __firebase_config !== 'undefined'
+        ? JSON.parse(__firebase_config)
+        : DEFAULT_FIREBASE_CONFIG;
       if (firebaseConfig && firebaseConfig.apiKey) {
         firebaseApp = initializeApp(firebaseConfig);
         auth = getAuth(firebaseApp);
@@ -415,7 +426,7 @@
         isCloudEnabled = true;
       }
     } catch (err) {
-      console.warn('Firebase 未配置，系統將自動啟用本機儲存模式:', err);
+      console.warn('Firebase 初始化失敗，系統將自動啟用本機儲存模式:', err);
       isCloudEnabled = false;
     }
 
