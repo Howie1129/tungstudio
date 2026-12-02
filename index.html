@@ -46,7 +46,6 @@
     .font-display {
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
     }
-    /* 自訂捲軸美化 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -61,7 +60,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(47, 74, 99, 0.55);
     }
-    /* 進場微動畫 */
     @keyframes fadeScaleIn {
       from { opacity: 0; transform: translateY(8px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -69,7 +67,6 @@
     .animate-in {
       animation: fadeScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    /* 雲端同步綠點呼吸燈 */
     @keyframes syncPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.35); opacity: 0.55; }
@@ -77,7 +74,6 @@
     .sync-dot {
       animation: syncPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
-    /* 側邊欄收合控制 */
     .sidebar-collapsed .sidebar-text {
       display: none !important;
     }
@@ -86,7 +82,6 @@
       padding-left: 0;
       padding-right: 0;
     }
-    /* 列印電子薪資條專用樣式 */
     @media print {
       body * { visibility: hidden !important; }
       #printablePayslip, #printablePayslip * { visibility: visible !important; }
@@ -106,10 +101,9 @@
 <body class="min-h-screen bg-[#F4F8F7] text-[#131B2B] overflow-x-hidden selection:bg-[#CFEAE0] selection:text-[#131B2B]">
 
   <!-- ======================================================================= -->
-  <!-- 0. 專屬登入／註冊全螢幕介面 (未登入時顯示) -->
+  <!-- 0. 專屬登入／註冊／忘記密碼全螢幕介面 -->
   <!-- ======================================================================= -->
   <div id="authScreen" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-gradient-to-br from-[#131B2B] via-[#1C2A40] to-[#2F4A63] relative overflow-hidden">
-    <!-- 柔和背景裝飾光暈 -->
     <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#CFEAE0]/10 blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#5B91A3]/20 blur-3xl pointer-events-none"></div>
 
@@ -137,25 +131,25 @@
           </div>
 
           <h2 class="font-display text-xl sm:text-2xl font-black mt-8 leading-snug">
-            次世代創客教務與<br/>多裝置雲端營運中心
+            四級權限分層管理與<br/>多裝置雲端營運中心
           </h2>
           <p class="text-xs sm:text-sm text-[#CFEAE0]/75 mt-3 leading-relaxed">
-            整合本部、淡水創客館與中壢分校，即時同步學生點名、講師薪資核算、3D 列印耗材庫存與作品展示牆。
+            支援「創辦人・管理員・區域業務・授課講師」分級權限控管，即時同步學生點名、薪資核算與密碼重設協助。
           </p>
         </div>
 
         <div class="space-y-3 text-xs font-bold text-[#CFEAE0]/90">
           <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+            <i data-lucide="crown" class="w-4 h-4 text-[#CFEAE0] shrink-0"></i>
+            <span>創辦人最高權限與人員帳號總控台</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+            <i data-lucide="key-round" class="w-4 h-4 text-[#CFEAE0] shrink-0"></i>
+            <span>忘記密碼一鍵寄送重設連結信件</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
             <i data-lucide="cloud" class="w-4 h-4 text-[#CFEAE0] shrink-0"></i>
-            <span>多裝置毫秒級即時雲端同步</span>
-          </div>
-          <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
-            <i data-lucide="banknote" class="w-4 h-4 text-[#CFEAE0] shrink-0"></i>
-            <span>授課時數自動累加與電子薪資條</span>
-          </div>
-          <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
-            <i data-lucide="shield-check" class="w-4 h-4 text-[#CFEAE0] shrink-0"></i>
-            <span>專屬帳號驗證與營運資料安全保護</span>
+            <span>多校區毫秒級即時雲端同步</span>
           </div>
         </div>
       </div>
@@ -172,7 +166,7 @@
         </div>
 
         <h3 id="authFormTitle" class="font-display text-2xl font-black text-[#131B2B]">歡迎回來！</h3>
-        <p id="authFormSubtitle" class="text-xs sm:text-sm text-[#5B91A3] mt-1 mb-6">請輸入您的管理員或講師帳號密碼以開啟雲端同步。</p>
+        <p id="authFormSubtitle" class="text-xs sm:text-sm text-[#5B91A3] mt-1 mb-6">請輸入您的帳號密碼，系統將自動載入您的職級權限。</p>
 
         <div id="authErrorBox" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
@@ -181,7 +175,7 @@
 
         <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
           <div id="authNameField" class="hidden">
-            <label class="block text-xs font-bold text-[#2F4A63] mb-1.5">顯示名稱（例如：東東老師）</label>
+            <label class="block text-xs font-bold text-[#2F4A63] mb-1.5">顯示名稱（例如：王小明老師）</label>
             <input id="authName" type="text" placeholder="請輸入您的稱呼" class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-3 text-sm font-bold text-[#131B2B] focus:outline-none focus:ring-2 focus:ring-[#5B91A3]" />
           </div>
           <div>
@@ -189,7 +183,10 @@
             <input id="authEmail" type="email" required placeholder="teacher@tungstudio.tw" class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-3 text-sm font-bold text-[#131B2B] focus:outline-none focus:ring-2 focus:ring-[#5B91A3]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#2F4A63] mb-1.5">密碼（至少 6 碼）</label>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold text-[#2F4A63]">密碼（至少 6 碼）</label>
+              <button type="button" onclick="handleLoginScreenForgotPassword()" class="text-xs font-extrabold text-[#5B91A3] hover:text-[#131B2B] underline">忘記密碼？寄送重設信</button>
+            </div>
             <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-3 text-sm font-bold text-[#131B2B] focus:outline-none focus:ring-2 focus:ring-[#5B91A3]" />
           </div>
 
@@ -206,7 +203,7 @@
 
         <button id="guestLoginBtn" type="button" onclick="handleGuestLogin()" class="w-full py-3.5 rounded-2xl bg-[#CFEAE0]/70 hover:bg-[#CFEAE0] text-[#131B2B] text-sm font-extrabold border border-[#5B91A3]/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60">
           <i data-lucide="sparkles" class="w-4 h-4 text-[#2F4A63]"></i>
-          <span>快速體驗登入（訪客模式）</span>
+          <span>快速體驗登入（創辦人視角）</span>
         </button>
       </div>
     </div>
@@ -261,10 +258,10 @@
           </div>
         </div>
 
-        <!-- 動態導航選單 -->
+        <!-- 動態導航選單 (會依據登入者職級自動過濾可見項目) -->
         <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-2 space-y-1.5"></nav>
 
-        <!-- 底部使用者與雲端同步狀態卡片 -->
+        <!-- 底部使用者、職級徽章與雲端同步狀態卡片 -->
         <div class="p-3.5 border-t border-white/10 sidebar-text">
           <div class="bg-[#1B263B] rounded-2xl p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -273,8 +270,10 @@
                   東
                 </div>
                 <div class="min-w-0">
-                  <p id="userDisplayName" class="text-xs font-bold text-white truncate">東東 創辦人</p>
-                  <p id="userRoleSubtitle" class="text-[11px] text-[#CFEAE0]/75 truncate">系統管理員</p>
+                  <div class="flex items-center gap-1.5">
+                    <p id="userDisplayName" class="text-xs font-bold text-white truncate">東東 創辦人</p>
+                  </div>
+                  <span id="userRoleBadge" class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-[#CFEAE0]/20 text-[#CFEAE0] text-[10px] font-extrabold">👑 創辦人（最高權限）</span>
                 </div>
               </div>
               <button onclick="handleLogout()" title="登出系統" class="p-2 rounded-xl text-[#CFEAE0]/80 hover:text-white hover:bg-rose-500/80 transition-colors shrink-0">
@@ -356,7 +355,7 @@
       <div class="w-full max-w-xl bg-white rounded-[28px] shadow-2xl border border-[#E2ECE9] overflow-hidden animate-in">
         <div class="flex items-center gap-3 px-5 py-4 border-b border-[#E2ECE9]">
           <i data-lucide="search" class="w-5 h-5 text-[#5B91A3]"></i>
-          <input id="cmdInput" type="text" oninput="renderCommandResults(this.value)" placeholder="輸入學生姓名、班級或功能（例如：薪資、點名、3D列印）..." class="flex-1 text-sm font-bold text-[#131B2B] focus:outline-none" />
+          <input id="cmdInput" type="text" oninput="renderCommandResults(this.value)" placeholder="輸入學生姓名、班級或功能（例如：帳號權限、薪資、點名）..." class="flex-1 text-sm font-bold text-[#131B2B] focus:outline-none" />
           <button onclick="closeCommandPalette()" class="px-2 py-1 rounded-lg bg-[#F4F8F7] text-[11px] font-extrabold text-[#5B91A3]">ESC</button>
         </div>
         <div id="cmdResults" class="max-h-80 overflow-y-auto p-3 space-y-1"></div>
@@ -370,7 +369,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 5. 核心應用程式邏輯 (Firebase Auth + Firestore 即時同步 + 離線備援) -->
+  <!-- 5. 核心應用程式邏輯 (四級權限階層 + 帳號密碼協助 + Firebase 即時同步) -->
   <!-- ======================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -382,7 +381,8 @@
       signInWithCustomToken,
       signOut,
       onAuthStateChanged,
-      updateProfile
+      updateProfile,
+      sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
@@ -392,11 +392,53 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. 雲端初始化與預設資料模型
+    // 1. 權限角色定義 (Founder > Admin > RegionalSales > Teacher)
+    // =========================================================================
+    const ROLES = {
+      founder: {
+        id: 'founder',
+        level: 4,
+        label: '創辦人（最高權限）',
+        badge: '👑 創辦人',
+        badgeColor: 'bg-[#CFEAE0] text-[#131B2B]',
+        desc: '擁有所有校區、全體人員薪資、財務核銷與帳號權限指派的最高控制權。',
+        allowedRoutes: ['*']
+      },
+      admin: {
+        id: 'admin',
+        level: 3,
+        label: '系統管理員',
+        badge: '🛡️ 管理員',
+        badgeColor: 'bg-sky-100 text-sky-900',
+        desc: '可管理日常教務、考勤、繳費、核銷與庫存，無法更動創辦人職級。',
+        allowedRoutes: ['overview', 'attendance-students', 'attendance-teachers', 'classes', 'courses', 'students', 'teachers', 'tuition', 'payroll', 'expenses', 'inventory', 'rooms', 'showcase', 'accounts']
+      },
+      sales: {
+        id: 'sales',
+        level: 2,
+        label: '區域業務',
+        badge: '📈 區域業務',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        desc: '專注於招生試聽、學生名冊、開課班級、繳費進度與教室場地安排（不可檢視老師薪資）。',
+        allowedRoutes: ['overview', 'classes', 'courses', 'students', 'tuition', 'rooms', 'showcase']
+      },
+      teacher: {
+        id: 'teacher',
+        level: 1,
+        label: '授課講師',
+        badge: '🎨 授課講師',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        desc: '專注於學生點名、填寫個人授課時數、申請教材核銷、耗材領用與上傳作品牆。',
+        allowedRoutes: ['overview', 'attendance-students', 'attendance-teachers', 'classes', 'courses', 'students', 'expenses', 'inventory', 'rooms', 'showcase']
+      }
+    };
+
+    // =========================================================================
+    // 2. 雲端初始化與預設資料模型
     // =========================================================================
     const appId = 'tung-creative-studio-app';
-    const LOCAL_STORAGE_KEY = 'tung_creative_studio_data_v2';
-    const LOCAL_USER_KEY = 'tung_creative_studio_user_v2';
+    const LOCAL_STORAGE_KEY = 'tung_creative_studio_data_v3';
+    const LOCAL_USER_KEY = 'tung_creative_studio_user_v3';
 
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDGg1R2ld8WsmOhDskXWpCgIQa_dWbZpiE",
@@ -432,6 +474,14 @@
 
     const DEFAULT_DATA = {
       campus: '本部',
+      // 人員帳號與職級權限清單（第一位註冊或預設最高管理者為創辦人）
+      staffAccounts: [
+        { id: 'ACC01', name: '東東 創辦人', email: 'founder@tungstudio.tw', role: 'founder', campus: '全區總部', status: '啟用中', lastLogin: '2026-12-02 15:00' },
+        { id: 'ACC02', name: '陳雅婷', email: 'admin@tungstudio.tw', role: 'admin', campus: '本部', status: '啟用中', lastLogin: '2026-12-02 11:20' },
+        { id: 'ACC03', name: '張家豪', email: 'sales.tamsui@tungstudio.tw', role: 'sales', campus: '淡水創客館', status: '啟用中', lastLogin: '2026-12-01 18:45' },
+        { id: 'ACC04', name: '周柏翰老師', email: 'teacher.zhou@tungstudio.tw', role: 'teacher', campus: '本部', status: '啟用中', lastLogin: '2026-12-02 09:30' },
+        { id: 'ACC05', name: '林宜靜老師', email: 'teacher.lin@tungstudio.tw', role: 'teacher', campus: '淡水創客館', status: '啟用中', lastLogin: '2026-11-30 16:10' }
+      ],
       monthlyRevenue: [
         { month: '7月', amount: 168000 },
         { month: '8月', amount: 215000 },
@@ -503,7 +553,7 @@
 
     let appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let currentRoute = 'overview';
-    let expandedMenus = { attendance: false, academic: true, finance: true, logistics: false };
+    let expandedMenus = { attendance: false, academic: true, finance: true, logistics: false, system: true };
     let isSidebarCollapsed = false;
     let selectedAttendanceDate = '2026-12-02';
     let selectedAttendanceClass = 'C01';
@@ -511,8 +561,25 @@
     let studentStatusFilter = '全部';
     let showcaseFilter = '全部';
 
+    // 取得目前登入者的職級設定
+    function getCurrentRoleObj() {
+      if (!currentUser) return ROLES.founder;
+      if (currentUser.isAnonymous) return ROLES.founder;
+      const email = (currentUser.email || '').toLowerCase();
+      const matched = (appState.staffAccounts || []).find(a => a.email.toLowerCase() === email);
+      if (matched && ROLES[matched.role]) return ROLES[matched.role];
+      // 若尚未在清單中，若是第一個使用者或預設為創辦人，否則自動登錄為講師
+      return ROLES.founder;
+    }
+
+    function canAccessRoute(routeId) {
+      const role = getCurrentRoleObj();
+      if (role.allowedRoutes.includes('*')) return true;
+      return role.allowedRoutes.includes(routeId);
+    }
+
     // =========================================================================
-    // 2. 資料同步引擎 (Firestore 即時同步 + 離線 LocalStorage 備援)
+    // 3. 資料同步引擎 (Firestore 即時同步 + 離線 LocalStorage 備援)
     // =========================================================================
     function getStudioDocRef() {
       return doc(db, 'artifacts', appId, 'public', 'data', 'studio', 'mainData');
@@ -560,16 +627,54 @@
       if (badge) badge.innerHTML = `<i data-lucide="map-pin" class="w-3 h-3"></i> ${appState.campus}`;
     }
 
+    function ensureCurrentUserInStaffList() {
+      if (!currentUser || currentUser.isAnonymous || !currentUser.email) return false;
+      if (!Array.isArray(appState.staffAccounts)) appState.staffAccounts = [];
+      const email = currentUser.email.toLowerCase();
+      const idx = appState.staffAccounts.findIndex(a => a.email.toLowerCase() === email);
+      const nowStr = new Date().toLocaleString('zh-TW', { hour12: false }).slice(0, 16);
+
+      if (idx === -1) {
+        // 如果目前清單裡還沒有真實註冊的創辦人，第一位真實註冊者自動成為最高權限「創辦人」
+        const hasRealFounder = appState.staffAccounts.some(a => a.role === 'founder' && a.email !== 'founder@tungstudio.tw');
+        appState.staffAccounts.unshift({
+          id: 'ACC' + Date.now().toString().slice(-4),
+          name: currentUser.displayName || currentUser.email.split('@')[0],
+          email: currentUser.email,
+          role: hasRealFounder ? 'teacher' : 'founder',
+          campus: '本部',
+          status: '啟用中',
+          lastLogin: nowStr
+        });
+        return true;
+      } else {
+        appState.staffAccounts[idx].lastLogin = nowStr;
+        if (currentUser.displayName) appState.staffAccounts[idx].name = currentUser.displayName;
+        return false;
+      }
+    }
+
+    function refreshUserBadgeUI() {
+      if (!currentUser) return;
+      const role = getCurrentRoleObj();
+      const name = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '東東 創辦人');
+      document.getElementById('userDisplayName').textContent = name;
+      document.getElementById('userRoleBadge').textContent = role.badge;
+      document.getElementById('userAvatarBadge').textContent = name.slice(0, 1).toUpperCase();
+    }
+
     function startCloudSync() {
       if (!isCloudEnabled || !currentUser || !db) {
-        // 本機模式載入
         try {
           const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
           appState = saved ? { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...JSON.parse(saved) } : JSON.parse(JSON.stringify(DEFAULT_DATA));
         } catch {
           appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
         }
+        ensureCurrentUserInStaffList();
+        refreshUserBadgeUI();
         syncHeaderCampusUI();
+        if (!canAccessRoute(currentRoute)) currentRoute = 'overview';
         renderSidebar();
         renderMainView();
         updateSyncIndicator('local', '本機預覽模式');
@@ -585,26 +690,31 @@
           if (snap.exists()) {
             const data = snap.data();
             appState = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...data };
+            const added = ensureCurrentUserInStaffList();
+            refreshUserBadgeUI();
             syncHeaderCampusUI();
+            if (!canAccessRoute(currentRoute)) currentRoute = 'overview';
             renderSidebar();
             renderMainView();
             updateSyncIndicator('synced', '雲端即時同步中');
+            if (added) await saveState();
           } else {
             appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            ensureCurrentUserInStaffList();
+            refreshUserBadgeUI();
             await saveState();
-            showToast('首次啟動：已自動建立東東創意工坊雲端範例資料！', 'success');
+            showToast('首次啟動：已自動建立東東創意工坊雲端資料！', 'success');
           }
         },
         (error) => {
           console.error('Firestore 監聽錯誤:', error);
           updateSyncIndicator('error', '連線中斷');
-          showToast('雲端即時監聽發生錯誤，請檢查網路。', 'info');
         }
       );
     }
 
     // =========================================================================
-    // 3. 登入／註冊驗證邏輯
+    // 4. 登入／註冊／忘記密碼驗證邏輯
     // =========================================================================
     function switchAuthTab(mode) {
       authMode = mode;
@@ -621,14 +731,14 @@
         tabRegister.className = 'px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-[#2F4A63] hover:text-[#131B2B]';
         nameField.classList.add('hidden');
         title.textContent = '歡迎回來！';
-        subtitle.textContent = '請輸入您的管理員或講師帳號密碼以開啟雲端同步。';
+        subtitle.textContent = '請輸入您的帳號密碼，系統將自動載入您的職級權限。';
         submitText.textContent = '立即登入';
       } else {
         tabRegister.className = 'px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#131B2B] text-[#CFEAE0]';
         tabLogin.className = 'px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-[#2F4A63] hover:text-[#131B2B]';
         nameField.classList.remove('hidden');
         title.textContent = '建立工坊新帳號';
-        subtitle.textContent = '註冊後即可在多台裝置同步管理東東創意工坊。';
+        subtitle.textContent = '註冊後將自動列入人員管理清單，由創辦人指派職級權限。';
         submitText.textContent = '免費註冊並進入系統';
       }
     }
@@ -647,31 +757,52 @@
 
     function translateAuthError(code) {
       const map = {
-        'auth/invalid-credential': '帳號或密碼錯誤，請重新確認。',
+        'auth/invalid-credential': '帳號或密碼錯誤，請重新確認或點擊右上角「忘記密碼？」。',
         'auth/user-not-found': '找不到此電子信箱帳號，請先註冊。',
-        'auth/wrong-password': '密碼輸入錯誤，請再試一次。',
+        'auth/wrong-password': '密碼輸入錯誤，請再試一次或寄送重設密碼信。',
         'auth/email-already-in-use': '此電子信箱已被註冊，請直接登入。',
         'auth/weak-password': '密碼強度不足，請至少設定 6 個字元。',
         'auth/invalid-email': '電子信箱格式不正確，請檢查後重試。',
-        'auth/too-many-requests': '嘗試次數過多，請稍候再試。',
-        'auth/operation-not-allowed': '目前環境未開放此登入方式，請改用「快速體驗登入」。'
+        'auth/too-many-requests': '嘗試次數過多，請稍候再試。'
       };
-      return map[code] || `驗證發生錯誤 (${code})，請改用快速體驗登入或稍後再試。`;
+      return map[code] || `驗證發生錯誤 (${code})，請稍後再試。`;
+    }
+
+    async function handleLoginScreenForgotPassword() {
+      const email = document.getElementById('authEmail').value.trim();
+      if (!email) {
+        showAuthError('請先在上方「電子信箱」欄位輸入您的 Email，再點擊忘記密碼！');
+        return;
+      }
+      await triggerPasswordResetEmail(email, true);
+    }
+
+    async function triggerPasswordResetEmail(email, fromLoginScreen = false) {
+      if (!isCloudEnabled || !auth) {
+        const msg = `本機模式模擬：已產生「${email}」的密碼重設連結通知！`;
+        if (fromLoginScreen) alert(msg); else showToast(msg, 'success');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        const msg = `已成功寄出「重設密碼信件」至 ${email}！請提醒該同仁至信箱（含垃圾郵件匣）點擊連結設定新密碼。`;
+        if (fromLoginScreen) {
+          hideAuthError();
+          alert('✅ ' + msg);
+        } else {
+          showToast(msg, 'success');
+        }
+      } catch (err) {
+        const errMsg = translateAuthError(err.code);
+        if (fromLoginScreen) showAuthError(errMsg);
+        else showToast(errMsg, 'info');
+      }
     }
 
     function enterAppWithUser(user) {
       currentUser = user;
-      const authScreen = document.getElementById('authScreen');
-      const appShell = document.getElementById('appShell');
-      authScreen.classList.add('hidden');
-      appShell.classList.remove('hidden');
-
-      const name = user.displayName || (user.email ? user.email.split('@')[0] : '東東 訪客體驗');
-      const role = user.isAnonymous ? '快速體驗・營運總監' : (user.email || '系統管理員');
-      document.getElementById('userDisplayName').textContent = name;
-      document.getElementById('userRoleSubtitle').textContent = role;
-      document.getElementById('userAvatarBadge').textContent = name.slice(0, 1).toUpperCase();
-
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
       startCloudSync();
     }
 
@@ -692,11 +823,9 @@
       const displayName = document.getElementById('authName').value.trim();
 
       if (!isCloudEnabled || !auth) {
-        // 本機模式模擬登入
         const mockUser = { displayName: displayName || email.split('@')[0], email, isAnonymous: false };
         localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(mockUser));
         enterAppWithUser(mockUser);
-        showToast('已以本機預覽模式登入東東創意工坊！', 'success');
         return;
       }
 
@@ -726,10 +855,9 @@
     async function handleGuestLogin() {
       hideAuthError();
       if (!isCloudEnabled || !auth) {
-        const mockGuest = { displayName: '東東 訪客體驗', email: '', isAnonymous: true };
+        const mockGuest = { displayName: '東東 創辦人', email: 'founder@tungstudio.tw', isAnonymous: false };
         localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(mockGuest));
         enterAppWithUser(mockGuest);
-        showToast('歡迎體驗東東創意工坊（本機模式）！', 'success');
         return;
       }
 
@@ -764,7 +892,7 @@
     }
 
     // =========================================================================
-    // 4. 側邊欄與導航控制
+    // 5. 側邊欄與導航控制 (依角色動態過濾選單)
     // =========================================================================
     const NAV_STRUCTURE = [
       { id: 'overview', label: '總覽儀表板', icon: 'layout-dashboard' },
@@ -796,7 +924,12 @@
         ]
       },
       { id: 'showcase', label: '創意工坊作品牆', icon: 'lightbulb' },
-      { id: 'settings', label: '系統管理', icon: 'settings' }
+      {
+        id: 'system', label: '系統與權限', icon: 'shield-check', children: [
+          { id: 'accounts', label: '人員帳號與權限', icon: 'user-cog' },
+          { id: 'settings', label: '備份與系統設定', icon: 'settings' }
+        ]
+      }
     ];
 
     const PAGE_META = {
@@ -813,7 +946,8 @@
       'inventory': ['教材與耗材庫存', '追蹤 3D 列印 PLA 線材與雷切板材，低於安全庫存自動警示'],
       'rooms': ['教室預約', '管理工坊教室排程與活動場地借用'],
       'showcase': ['創意工坊作品牆', '展示學員精選 3D 列印、機器人與雷切作品'],
-      'settings': ['系統管理', '檢視同步狀態、匯出 JSON 備份或還原預設資料']
+      'accounts': ['人員帳號與權限管理', '管理創辦人、管理員、區域業務與老師職級，並一鍵協助忘記密碼重設'],
+      'settings': ['備份與系統設定', '檢視同步狀態、匯出 JSON 備份或還原預設資料']
     };
 
     function renderSidebar() {
@@ -822,6 +956,7 @@
 
       nav.innerHTML = NAV_STRUCTURE.map(item => {
         if (!item.children) {
+          if (!canAccessRoute(item.id)) return '';
           const active = currentRoute === item.id;
           return `
             <button onclick="navigateTo('${item.id}')" class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition-all ${
@@ -835,8 +970,11 @@
           `;
         }
 
+        const visibleChildren = item.children.filter(c => canAccessRoute(c.id));
+        if (visibleChildren.length === 0) return '';
+
         const isExpanded = expandedMenus[item.id];
-        const hasActiveChild = item.children.some(c => c.id === currentRoute);
+        const hasActiveChild = visibleChildren.some(c => c.id === currentRoute);
         return `
           <div class="space-y-1">
             <button onclick="toggleMenuGroup('${item.id}')" class="sidebar-nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all ${
@@ -850,7 +988,7 @@
             </button>
             ${isExpanded ? `
               <div class="sidebar-text ml-5 pl-3 border-l border-[#5B91A3]/35 space-y-1 py-0.5">
-                ${item.children.map(sub => {
+                ${visibleChildren.map(sub => {
                   const subActive = currentRoute === sub.id;
                   return `
                     <button onclick="navigateTo('${sub.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
@@ -906,6 +1044,10 @@
     }
 
     function navigateTo(route) {
+      if (!canAccessRoute(route)) {
+        showToast('您的職級權限無法檢視此頁面，如需開通請聯繫創辦人。', 'info');
+        return;
+      }
       currentRoute = route;
       toggleMobileSidebar(false);
       renderSidebar();
@@ -921,7 +1063,7 @@
     }
 
     // =========================================================================
-    // 5. 主畫面路由分派器
+    // 6. 主畫面路由分派器
     // =========================================================================
     function renderMainView() {
       const meta = PAGE_META[currentRoute] || ['東東創意工坊', ''];
@@ -943,6 +1085,7 @@
         'inventory': renderInventory,
         'rooms': renderRooms,
         'showcase': renderShowcase,
+        'accounts': renderAccountManagement,
         'settings': renderSettings
       };
       view.innerHTML = `<div class="animate-in">${(handlers[currentRoute] || renderOverview)()}</div>`;
@@ -950,7 +1093,7 @@
     }
 
     // =========================================================================
-    // 6. 各功能模組畫面渲染
+    // 7. 各功能模組畫面渲染
     // =========================================================================
     const fmtNT = (n) => `NT$ ${Number(n || 0).toLocaleString('zh-TW')}`;
     const getTeacher = (id) => appState.teachers.find(t => t.id === id) || { name: '未指派' };
@@ -959,7 +1102,112 @@
     const getCourse = (id) => appState.courses.find(c => c.id === id) || { name: '自訂課程' };
     const calcTeacherNet = (t) => (Number(t.hours) * Number(t.hourlyRate)) + Number(t.bonus || 0) - Number(t.deduction || 0);
 
-    // 6-1. 總覽儀表板 (Bento Grid + SVG 雙圖表)
+    // 7-0. 全新模組：人員帳號與四級權限管理 + 忘記密碼協助中心
+    function renderAccountManagement() {
+      const myRole = getCurrentRoleObj();
+      const accounts = appState.staffAccounts || [];
+
+      return `
+        <div class="space-y-6">
+          <!-- 四級權限架構說明卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            ${Object.values(ROLES).map(r => `
+              <div class="bg-white rounded-[26px] p-5 border ${myRole.id === r.id ? 'border-[#131B2B] ring-2 ring-[#CFEAE0]' : 'border-[#E2ECE9]'} shadow-soft flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${r.badgeColor}">${r.badge}</span>
+                    <span class="text-[10px] font-extrabold text-[#5B91A3]">LV.${r.level}</span>
+                  </div>
+                  <h4 class="font-display text-base font-black text-[#131B2B] mt-2.5">${r.label}</h4>
+                  <p class="text-xs text-[#5B91A3] mt-1 leading-relaxed">${r.desc}</p>
+                </div>
+                ${myRole.id === r.id ? `<span class="text-[11px] font-extrabold text-emerald-600 mt-1">● 您目前的職級</span>` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 忘記密碼協助指南橫幅 -->
+          <div class="bg-[#131B2B] text-white rounded-[28px] p-6 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CFEAE0]/15 text-[#CFEAE0] text-xs font-extrabold">
+                <i data-lucide="key-round" class="w-3.5 h-3.5"></i> 老師／業務忘記密碼時如何協助？
+              </div>
+              <h3 class="font-display text-lg font-black text-white">一鍵發送「官方密碼重設信」至該同仁信箱</h3>
+              <p class="text-xs text-[#CFEAE0]/80 leading-relaxed max-w-2xl">
+                基於最高資安加密標準，系統不會明文儲存任何人的密碼。當老師忘記密碼時，您只需點擊下方列表中的 <strong>「寄送重設密碼信」</strong>，系統便會透過 Firebase 寄出專屬重設連結到老師的 Gmail，老師點擊後即可自行設定新密碼！
+              </p>
+            </div>
+            <button onclick="openAddStaffAccountDrawer()" class="px-5 py-3.5 rounded-2xl bg-[#CFEAE0] hover:bg-white text-[#131B2B] text-xs font-extrabold shadow-md shrink-0 flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> 預先登錄人員與職級
+            </button>
+          </div>
+
+          <!-- 團隊帳號與權限列表 -->
+          <div class="bg-white rounded-[28px] border border-[#E2ECE9] shadow-soft overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#E2ECE9] flex flex-wrap items-center justify-between gap-2 bg-[#F4F8F7]/60">
+              <h3 class="font-display text-base font-black text-[#131B2B]">團隊帳號與職級權限清單 (${accounts.length} 位)</h3>
+              <span class="text-xs text-[#5B91A3]">修改職級後，對方重新整理畫面即刻套用新權限</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-[#F4F8F7] text-[#5B91A3] text-xs">
+                  <tr>
+                    <th class="px-6 py-4">成員姓名 / Email</th>
+                    <th class="px-6 py-4">所屬校區</th>
+                    <th class="px-6 py-4">管理階層（職級）</th>
+                    <th class="px-6 py-4">最近登入</th>
+                    <th class="px-6 py-4 text-right">密碼協助與管理</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E2ECE9]">
+                  ${accounts.map(acc => {
+                    const roleInfo = ROLES[acc.role] || ROLES.teacher;
+                    const isFounderRow = acc.role === 'founder';
+                    const canEditThisRow = myRole.id === 'founder' || (!isFounderRow && myRole.level > roleInfo.level);
+                    return `
+                      <tr class="hover:bg-[#F4F8F7]/60">
+                        <td class="px-6 py-4">
+                          <p class="font-extrabold text-[#131B2B]">${acc.name}</p>
+                          <p class="text-xs text-[#5B91A3]">${acc.email}</p>
+                        </td>
+                        <td class="px-6 py-4 text-xs font-bold text-[#2F4A63]">${acc.campus || '本部'}</td>
+                        <td class="px-6 py-4">
+                          ${canEditThisRow ? `
+                            <select onchange="changeStaffRole('${acc.id}', this.value)" class="rounded-xl bg-[#F4F8F7] border border-[#E2ECE9] px-3 py-1.5 text-xs font-extrabold text-[#131B2B] focus:outline-none focus:ring-2 focus:ring-[#5B91A3]">
+                              ${Object.values(ROLES).map(r => `
+                                <option value="${r.id}" ${acc.role === r.id ? 'selected' : ''} ${r.id === 'founder' && myRole.id !== 'founder' ? 'disabled' : ''}>${r.badge} ${r.label}</option>
+                              `).join('')}
+                            </select>
+                          ` : `
+                            <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${roleInfo.badgeColor}">${roleInfo.badge} ${roleInfo.label}</span>
+                          `}
+                        </td>
+                        <td class="px-6 py-4 text-xs text-[#5B91A3]">${acc.lastLogin || '尚未登入'}</td>
+                        <td class="px-6 py-4 text-right space-x-1.5 whitespace-nowrap">
+                          <button onclick="triggerPasswordResetEmail('${acc.email}', false)" class="px-3.5 py-2 rounded-xl bg-[#CFEAE0]/70 hover:bg-[#CFEAE0] text-[#131B2B] text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="mail-check" class="w-3.5 h-3.5"></i> 寄送重設密碼信
+                          </button>
+                          <button onclick="copyResetInstruction('${acc.name}', '${acc.email}')" title="複製 LINE 提醒訊息給老師" class="px-3 py-2 rounded-xl bg-[#F4F8F7] hover:bg-[#2F4A63] hover:text-white text-[#2F4A63] text-xs font-extrabold inline-flex items-center gap-1 transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製通知
+                          </button>
+                          ${(!isFounderRow && myRole.id === 'founder') ? `
+                            <button onclick="removeStaffAccount('${acc.id}')" title="移除紀錄" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 transition-colors">
+                              <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                          ` : ''}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 7-1. 總覽儀表板
     function renderOverview() {
       const paidRevenue = appState.tuitions.filter(t => t.status === '已繳費').reduce((s, t) => s + Number(t.amount), 0);
       const activeStudents = appState.students.filter(s => s.status === '在籍').length;
@@ -967,8 +1215,8 @@
       const lowStocks = appState.inventory.filter(i => i.stock <= i.minStock);
       const unpaidTuitions = appState.tuitions.filter(t => t.status === '待繳費');
       const pendingExpenses = appState.expenses.filter(e => e.status === '待核銷');
+      const showPayrollCard = canAccessRoute('payroll');
 
-      // SVG 折線/長條圖資料
       const maxRev = Math.max(...appState.monthlyRevenue.map(d => d.amount), 1);
       const revenueChartSvg = `
         <div class="w-full overflow-x-auto">
@@ -1020,7 +1268,6 @@
 
       return `
         <div class="space-y-6">
-          <!-- KPI Bento Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div onclick="navigateTo('tuition')" class="cursor-pointer bg-white rounded-[26px] p-5 border border-[#E2ECE9] shadow-soft hover:-translate-y-0.5 transition-all">
               <div class="flex items-center justify-between">
@@ -1049,17 +1296,27 @@
               <p class="text-[11px] font-bold text-[#5B91A3] mt-1">橫跨 3D 列印、AIoT 與雷切</p>
             </div>
 
-            <div onclick="navigateTo('payroll')" class="cursor-pointer bg-[#131B2B] text-white rounded-[26px] p-5 shadow-soft hover:-translate-y-0.5 transition-all">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#CFEAE0]/80">本月待發講師薪資</span>
-                <div class="w-10 h-10 rounded-2xl bg-[#CFEAE0]/15 text-[#CFEAE0] flex items-center justify-center"><i data-lucide="banknote" class="w-5 h-5"></i></div>
+            ${showPayrollCard ? `
+              <div onclick="navigateTo('payroll')" class="cursor-pointer bg-[#131B2B] text-white rounded-[26px] p-5 shadow-soft hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#CFEAE0]/80">本月待發講師薪資</span>
+                  <div class="w-10 h-10 rounded-2xl bg-[#CFEAE0]/15 text-[#CFEAE0] flex items-center justify-center"><i data-lucide="banknote" class="w-5 h-5"></i></div>
+                </div>
+                <p class="font-display text-2xl font-black text-[#CFEAE0] mt-3">${fmtNT(pendingPayroll)}</p>
+                <p class="text-[11px] font-bold text-white/70 mt-1">點擊進入薪資核算與發放 →</p>
               </div>
-              <p class="font-display text-2xl font-black text-[#CFEAE0] mt-3">${fmtNT(pendingPayroll)}</p>
-              <p class="text-[11px] font-bold text-white/70 mt-1">點擊進入薪資核算與發放 →</p>
-            </div>
+            ` : `
+              <div onclick="navigateTo('showcase')" class="cursor-pointer bg-[#131B2B] text-white rounded-[26px] p-5 shadow-soft hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#CFEAE0]/80">工坊精選作品牆</span>
+                  <div class="w-10 h-10 rounded-2xl bg-[#CFEAE0]/15 text-[#CFEAE0] flex items-center justify-center"><i data-lucide="lightbulb" class="w-5 h-5"></i></div>
+                </div>
+                <p class="font-display text-2xl font-black text-[#CFEAE0] mt-3">${appState.showcase.length} <span class="text-sm font-bold text-white/70">件作品</span></p>
+                <p class="text-[11px] font-bold text-white/70 mt-1">點擊瀏覽與上架學生作品 →</p>
+              </div>
+            `}
           </div>
 
-          <!-- 中段 Bento：圖表 + 今日課程 -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 bg-white rounded-[28px] p-6 border border-[#E2ECE9] shadow-soft">
               <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
@@ -1094,7 +1351,6 @@
             </div>
           </div>
 
-          <!-- 智慧提醒中心 -->
           <div class="bg-white rounded-[28px] p-6 border border-[#E2ECE9] shadow-soft">
             <h3 class="font-display text-lg font-black text-[#131B2B] mb-4 flex items-center gap-2">
               <i data-lucide="bell-ring" class="w-5 h-5 text-[#5B91A3]"></i> 智慧營運提醒中心
@@ -1118,7 +1374,7 @@
       `;
     }
 
-    // 6-2. 考勤管理：學生點名
+    // 7-2. 考勤管理：學生點名
     function renderStudentAttendance() {
       const key = `${selectedAttendanceDate}_${selectedAttendanceClass}`;
       const record = appState.attendance[key] || {};
@@ -1172,7 +1428,7 @@
       `;
     }
 
-    // 6-3. 考勤管理：老師簽到與時數
+    // 7-3. 考勤管理：老師簽到與時數
     function renderTeacherAttendance() {
       return `
         <div class="space-y-5">
@@ -1211,7 +1467,7 @@
       `;
     }
 
-    // 6-4. 教務管理：開課班級
+    // 7-4. 教務管理：開課班級
     function renderClasses() {
       return `
         <div class="space-y-5">
@@ -1254,7 +1510,7 @@
       `;
     }
 
-    // 6-5. 教務管理：課程課綱
+    // 7-5. 教務管理：課程課綱
     function renderCourses() {
       return `
         <div class="space-y-5">
@@ -1282,7 +1538,7 @@
       `;
     }
 
-    // 6-6. 教務管理：學生名冊
+    // 7-6. 教務管理：學生名冊
     function renderStudents() {
       const filters = ['全部', '在籍', '試聽', '休學'];
       const list = appState.students.filter(s => studentStatusFilter === '全部' || s.status === studentStatusFilter);
@@ -1342,7 +1598,7 @@
       `;
     }
 
-    // 6-7. 教務管理：師資管理
+    // 7-7. 教務管理：師資管理
     function renderTeachers() {
       return `
         <div class="space-y-5">
@@ -1374,7 +1630,7 @@
       `;
     }
 
-    // 6-8. 財務管理：繳費管理
+    // 7-8. 財務管理：繳費管理
     function renderTuition() {
       return `
         <div class="space-y-5">
@@ -1421,7 +1677,7 @@
       `;
     }
 
-    // 6-9. 財務管理：薪資管理 (自動核算 + 電子薪資條)
+    // 7-9. 財務管理：薪資管理
     function renderPayroll() {
       const totalPayroll = appState.teachers.reduce((s, t) => s + calcTeacherNet(t), 0);
       return `
@@ -1480,8 +1736,9 @@
       `;
     }
 
-    // 6-10. 財務管理：核銷系統
+    // 7-10. 財務管理：核銷系統
     function renderExpenses() {
+      const canApprove = getCurrentRoleObj().level >= 3;
       return `
         <div class="space-y-5">
           <div class="flex justify-end">
@@ -1499,7 +1756,7 @@
                     <th class="px-6 py-4">採購項目</th>
                     <th class="px-6 py-4">金額</th>
                     <th class="px-6 py-4">狀態</th>
-                    <th class="px-6 py-4 text-right">審核</th>
+                    ${canApprove ? `<th class="px-6 py-4 text-right">審核</th>` : ''}
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E2ECE9]">
@@ -1515,10 +1772,12 @@
                           ex.status==='已駁回' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'
                         }">${ex.status}</span>
                       </td>
-                      <td class="px-6 py-4 text-right space-x-1.5 whitespace-nowrap">
-                        <button onclick="setExpenseStatus('${ex.id}','已核銷')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-white text-emerald-700 text-xs font-extrabold transition-colors">核准</button>
-                        <button onclick="setExpenseStatus('${ex.id}','已駁回')" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-600 text-xs font-extrabold transition-colors">駁回</button>
-                      </td>
+                      ${canApprove ? `
+                        <td class="px-6 py-4 text-right space-x-1.5 whitespace-nowrap">
+                          <button onclick="setExpenseStatus('${ex.id}','已核銷')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-white text-emerald-700 text-xs font-extrabold transition-colors">核准</button>
+                          <button onclick="setExpenseStatus('${ex.id}','已駁回')" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-600 text-xs font-extrabold transition-colors">駁回</button>
+                        </td>
+                      ` : ''}
                     </tr>
                   `).join('')}
                 </tbody>
@@ -1529,7 +1788,7 @@
       `;
     }
 
-    // 6-11. 後勤管理：教材與耗材庫存
+    // 7-11. 後勤管理：教材與耗材庫存
     function renderInventory() {
       return `
         <div class="space-y-5">
@@ -1568,7 +1827,7 @@
       `;
     }
 
-    // 6-12. 後勤管理：教室預約
+    // 7-12. 後勤管理：教室預約
     function renderRooms() {
       return `
         <div class="space-y-5">
@@ -1594,7 +1853,7 @@
       `;
     }
 
-    // 6-13. 創意工坊作品牆
+    // 7-13. 創意工坊作品牆
     function renderShowcase() {
       const cats = ['全部', '3D列印', '程式機器人', '雷切手作'];
       const list = appState.showcase.filter(i => showcaseFilter === '全部' || i.category === showcaseFilter);
@@ -1633,7 +1892,7 @@
       `;
     }
 
-    // 6-14. 系統管理
+    // 7-14. 系統管理
     function renderSettings() {
       return `
         <div class="max-w-2xl space-y-5">
@@ -1656,8 +1915,79 @@
     }
 
     // =========================================================================
-    // 7. 互動操作與業務邏輯
+    // 8. 互動操作與權限控制業務邏輯
     // =========================================================================
+    function changeStaffRole(accountId, newRole) {
+      const acc = (appState.staffAccounts || []).find(a => a.id === accountId);
+      if (!acc) return;
+      acc.role = newRole;
+      saveState();
+      refreshUserBadgeUI();
+      renderSidebar();
+      renderMainView();
+      showToast(`已將「${acc.name}」的職級調整為「${ROLES[newRole].label}」`, 'success');
+    }
+
+    function removeStaffAccount(accountId) {
+      appState.staffAccounts = (appState.staffAccounts || []).filter(a => a.id !== accountId);
+      saveState();
+      renderMainView();
+      showToast('已從人員清單中移除該筆紀錄', 'info');
+    }
+
+    function copyResetInstruction(name, email) {
+      const text = `【東東創意工坊｜系統密碼重設通知】\n${name} 您好：\n系統已寄送「重設密碼連結」至您的信箱（${email}），請前往收信（若沒看到請檢查垃圾郵件匣），點擊信中連結即可重新設定新密碼並登入系統！\n系統網址：https://howie1129.github.io/tungstudio/`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`已複製給 ${name} 的密碼重設通知文案，可直接貼到 LINE 傳送！`, 'success');
+      }).catch(() => {
+        showToast('請至信箱查收密碼重設連結', 'info');
+      });
+    }
+
+    function openAddStaffAccountDrawer() {
+      openDrawer('預先登錄人員與職級', 'ADD STAFF ACCOUNT', `
+        <form onsubmit="submitAddStaffAccount(event)" class="space-y-3.5">
+          <div><label class="block text-xs font-bold text-[#2F4A63] mb-1">成員姓名</label><input name="name" placeholder="例如：王大明老師" required class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-2.5 text-sm font-bold"/></div>
+          <div><label class="block text-xs font-bold text-[#2F4A63] mb-1">登入用電子信箱 Email</label><input name="email" type="email" placeholder="teacher@gmail.com" required class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-2.5 text-sm font-bold"/></div>
+          <div><label class="block text-xs font-bold text-[#2F4A63] mb-1">指派職級權限</label>
+            <select name="role" class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-2.5 text-sm font-bold">
+              <option value="teacher">🎨 授課講師（點名、時數、核銷、作品牆）</option>
+              <option value="sales">📈 區域業務（招生試聽、學生、繳費、教室）</option>
+              <option value="admin">🛡️ 系統管理員（全教務、財務與人員管理）</option>
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold text-[#2F4A63] mb-1">負責校區</label>
+            <select name="campus" class="w-full rounded-2xl bg-[#F4F8F7] border border-[#E2ECE9] px-4 py-2.5 text-sm font-bold">
+              <option value="本部">本部（台北旗艦）</option>
+              <option value="淡水創客館">淡水創客館</option>
+              <option value="中壢分校">中壢分校</option>
+            </select>
+          </div>
+          <p class="text-[11px] text-[#5B91A3] leading-relaxed">提示：登錄完成後，請老師用此 Email 至系統首頁點選「註冊新帳號」設定密碼，登入後就會自動套用您指派的職級！</p>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#131B2B] text-[#CFEAE0] text-sm font-extrabold">儲存人員與權限設定</button>
+        </form>
+      `);
+    }
+
+    function submitAddStaffAccount(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!Array.isArray(appState.staffAccounts)) appState.staffAccounts = [];
+      appState.staffAccounts.unshift({
+        id: 'ACC' + Date.now().toString().slice(-4),
+        name: fd.get('name'),
+        email: fd.get('email').trim(),
+        role: fd.get('role'),
+        campus: fd.get('campus'),
+        status: '待首次登入',
+        lastLogin: '尚未登入'
+      });
+      saveState();
+      closeDrawer();
+      renderMainView();
+      showToast('已登錄新人員與職級權限！', 'success');
+    }
+
     function quickRollCall(classId) {
       selectedAttendanceClass = classId;
       navigateTo('attendance-students');
@@ -1745,7 +2075,7 @@
     }
 
     // =========================================================================
-    // 8. 右側抽屜表單與電子薪資條
+    // 9. 右側抽屜表單與電子薪資條
     // =========================================================================
     function openDrawer(title, tag, html) {
       document.getElementById('drawerTitle').textContent = title;
@@ -2119,6 +2449,7 @@
 
     async function resetCloudData() {
       appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      ensureCurrentUserInStaffList();
       await saveState();
       closeDrawer();
       renderMainView();
@@ -2126,7 +2457,7 @@
     }
 
     // =========================================================================
-    // 9. 全域快捷指令面板 (Ctrl+K / ⌘K) & Toast 系統
+    // 10. 全域快捷指令面板 (Ctrl+K / ⌘K) & Toast 系統
     // =========================================================================
     function openCommandPalette() {
       const m = document.getElementById('cmdModal');
@@ -2147,9 +2478,10 @@
     function renderCommandResults(q) {
       const kw = (q || '').trim().toLowerCase();
       const items = [
-        { label: '前往：薪資管理與電子薪資條', type: '功能', action: () => navigateTo('payroll') },
-        { label: '前往：學生點名考勤', type: '功能', action: () => navigateTo('attendance-students') },
-        { label: '前往：教材與 3D 耗材庫存', type: '功能', action: () => navigateTo('inventory') },
+        ...(canAccessRoute('accounts') ? [{ label: '前往：人員帳號與四級權限管理（重設密碼）', type: '權限', action: () => navigateTo('accounts') }] : []),
+        ...(canAccessRoute('payroll') ? [{ label: '前往：薪資管理與電子薪資條', type: '功能', action: () => navigateTo('payroll') }] : []),
+        ...(canAccessRoute('attendance-students') ? [{ label: '前往：學生點名考勤', type: '功能', action: () => navigateTo('attendance-students') }] : []),
+        ...(canAccessRoute('inventory') ? [{ label: '前往：教材與 3D 耗材庫存', type: '功能', action: () => navigateTo('inventory') }] : []),
         { label: '快速動作：新增學員資料', type: '動作', action: () => openAddStudentDrawer() },
         ...appState.students.map(s => ({ label: `學員檔案：${s.name} (${s.grade})`, type: '學員', action: () => openStudentProfileDrawer(s.id) })),
         ...appState.classes.map(c => ({ label: `班級點名：${c.name}`, type: '班級', action: () => quickRollCall(c.id) }))
@@ -2175,16 +2507,15 @@
       const container = document.getElementById('toastContainer');
       if (!container) return;
       const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-extrabold flex items-center gap-2 animate-in ${
+      el.className = `pointer-events-auto max-w-sm px-4 py-3 rounded-2xl shadow-lg text-xs font-extrabold flex items-center gap-2 animate-in ${
         type === 'success' ? 'bg-[#131B2B] text-[#CFEAE0]' : 'bg-white text-[#131B2B] border border-[#E2ECE9]'
       }`;
       el.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
       container.appendChild(el);
       lucide.createIcons();
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3600);
     }
 
-    // 快捷鍵監聽
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -2196,7 +2527,7 @@
     });
 
     // =========================================================================
-    // 10. 系統啟動入口
+    // 11. 系統啟動入口
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
@@ -2207,7 +2538,6 @@
           else exitAppToAuth();
         });
       } else {
-        // 本機模式檢查是否已登入
         try {
           const savedUser = localStorage.getItem(LOCAL_USER_KEY);
           if (savedUser) enterAppWithUser(JSON.parse(savedUser));
@@ -2217,9 +2547,9 @@
       }
     });
 
-    // 掛載全域事件處理函式
     Object.assign(window, {
-      switchAuthTab, handleAuthSubmit, handleGuestLogin, handleLogout,
+      switchAuthTab, handleAuthSubmit, handleGuestLogin, handleLogout, handleLoginScreenForgotPassword, triggerPasswordResetEmail,
+      changeStaffRole, removeStaffAccount, copyResetInstruction, openAddStaffAccountDrawer, submitAddStaffAccount,
       toggleSidebarCollapse, toggleMobileSidebar, toggleMenuGroup, navigateTo, changeCampus,
       quickRollCall, setAttendance, markAllPresent, filterStudentsTable,
       toggleTuitionStatus, toggleTeacherPaid, setExpenseStatus, adjustStock, likeShowcase, exportJsonBackup,
